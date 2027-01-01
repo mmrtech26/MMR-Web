@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 const links = [['About', '/#about'], ['Services', '/#services'], ['Why us', '/#why'], ['Who we support', '/#clients'], ['HCC lookup', '/hcc-v28-codes/']];
 
 export function Logo() {
-  return <Link className="logo" href="/"><b>MMR</b> Coding Services</Link>;
+  return <Link className="logo" href="/"><img src="/images/logo.svg" width={112} height={58} alt="MMR Coding Services" /></Link>;
 }
 
 export default function Header() {

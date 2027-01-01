@@ -10,7 +10,7 @@ import './globals.css';
 const sans = Schibsted_Grotesk({ subsets: ['latin'], variable: '--sans' });
 const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['500'], variable: '--mono' });
 
-export const metadata: Metadata = { metadataBase: new URL(SITE_URL), icons: '/images/favicon.svg' };
+export const metadata: Metadata = { metadataBase: new URL(SITE_URL) };
 export const viewport: Viewport = { themeColor: '#0b2f37' };
 
 export default function Layout({ children }: { children: ReactNode }) {

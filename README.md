@@ -19,6 +19,7 @@ Next.js site, exported as plain files.
 - Services, sample notes, codes and quiz lines: `lib/site.ts`
 - Page text: `app/page.tsx`
 - Colors and layout: `app/globals.css`
+- Logo: `public/images/logo.svg` (header and footer), `logo.png` (Google), `og.png` (link previews). Tab and phone icons: `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png`
 - Photo: `IMAGE-PROMPTS.md`
 
 ## SEO
