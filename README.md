@@ -3,14 +3,15 @@
 Next.js site, exported as plain files.
 
 - `npm install`, then `npm run dev` and open http://localhost:3000
-- `npm run build` writes the finished site to `out/`. Upload that folder to the host (Cloudflare Pages recommended; the free Vercel plan does not allow business use).
+- `npm run build` writes the finished site to `out/`.
+- Every push to `main` is built and published by Cloudflare (Workers project `mmr-web`, settings in `wrangler.jsonc`).
 - `npm run preview` serves the built site locally.
 
 ## Contact form
 
 1. Go to https://web3forms.com, enter mmrcodingservices@gmail.com and copy the access key from the email you receive.
 2. Paste it in `.env.local` after `NEXT_PUBLIC_WEB3FORMS_KEY=` and build again.
-3. If the host builds the site for you, add the same variable there.
+3. In Cloudflare, add the same variable under Settings > Build > Variables and secrets, then run a new build.
 
 ## Where things are
 

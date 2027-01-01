@@ -1,0 +1,10 @@
+{
+  // Publishes the finished static site in /out. No server code.
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "mmr-web",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
