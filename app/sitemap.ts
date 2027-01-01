@@ -6,5 +6,5 @@ import { SITE_URL } from '@/lib/site';
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ['/', ...servicePages.map((p) => `/${p.slug}/`), '/hcc-v28-codes/', '/what-is-hcc-coding/', ...hccs.map((h) => hccPath(h.n)), '/privacy/', '/terms/'].map((path) => ({ url: SITE_URL + path }));
+  return ['/', ...servicePages.map((p) => `/${p.slug}/`), '/hcc-v28-codes/', '/what-is-hcc-coding/', '/careers/', ...hccs.map((h) => hccPath(h.n)), '/privacy/', '/terms/'].map((path) => ({ url: SITE_URL + path }));
 }

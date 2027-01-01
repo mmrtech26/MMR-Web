@@ -6,10 +6,8 @@ import Clients from '@/components/Clients';
 import CodeAnatomy from '@/components/CodeAnatomy';
 import CodeOrNot from '@/components/CodeOrNot';
 import ContactForm from '@/components/ContactForm';
-import { RequestProvider } from '@/components/Request';
-import Superbill from '@/components/Superbill';
+import Services from '@/components/Services';
 import { JsonLd, meta, organization } from '@/lib/seo';
-import { servicePages } from '@/lib/services';
 import { EMAIL, SITE_URL } from '@/lib/site';
 
 export const metadata = meta(
@@ -23,7 +21,7 @@ const hasPhoto = existsSync(join(process.cwd(), 'public/images/about.jpg'));
 
 export default function Home() {
   return (
-    <RequestProvider>
+    <>
       <JsonLd data={organization} />
       <JsonLd data={{ '@type': 'WebSite', name: 'MMR Coding Services', url: `${SITE_URL}/` }} />
       <section className="hero">
@@ -37,27 +35,38 @@ export default function Home() {
         <ChartBench />
       </section>
 
-      <section className="band about" id="about">
-        <div>
-          <h2>A coding company that works remotely across India</h2>
-          <p className="lead">MMR Coding Services is a new medical coding company. HCC and risk adjustment coding is our specialty, supported by record review, audits and documentation feedback.</p>
-          <p className="lead">We have no central office. Our team works online from different parts of India, and you deal with us by email and video call.</p>
+      <section className="band" id="about">
+        <div className="about">
+          <div>
+            <h2>A medical coding company built around HCC and risk adjustment</h2>
+            <p className="lead">MMR Coding Services turns clinical notes into accurate codes. We read the medical record, assign the diagnosis and procedure codes it supports, and tell providers where a note needs more detail.</p>
+            <p className="lead">HCC and risk adjustment coding is our main work. Around it we offer record review, coding audits, documentation feedback and revenue cycle support, so one team can help from the provider’s note to the final code.</p>
+            <p className="lead">We are a new company, and we would rather prove our accuracy on your charts than promise it.</p>
+          </div>
+          <figure>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/india.svg" width={612} height={686} alt="Map of India drawn in dots" />
+            <figcaption>Our team works remotely across India</figcaption>
+          </figure>
         </div>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/india.svg" width={612} height={686} alt="Map of India drawn in dots" />
+        <div className="work">
+          <h3>What our work covers</h3>
+          <dl>
+            <div><dt>Reading the record</dt><dd>Progress notes, consultations, discharge summaries and problem lists, reviewed by date of service.</dd></div>
+            <div><dt>Assigning codes</dt><dd>ICD-10-CM, CPT and HCPCS codes, with the HCC category where risk adjustment applies.</dd></div>
+            <div><dt>Checking quality</dt><dd>A second review for accuracy, missed conditions and codes the note does not support.</dd></div>
+            <div><dt>Giving feedback</dt><dd>Clear notes for providers and coders on what was missing and how to document it next time.</dd></div>
+          </dl>
+        </div>
       </section>
 
       {/* eslint-disable-next-line @next/next/no-img-element */}
       {hasPhoto && <img className="photo" src="/images/about.jpg" alt="Medical coder working at a desk" loading="lazy" />}
 
       <section className="band tint" id="services">
-        <h2>Pick the services you need</h2>
-        <p className="lead">Take one or combine several. Your selection goes straight into the contact form.</p>
-        <Superbill />
-        <div className="more">
-          <h3>Read more about a service</h3>
-          <ul>{servicePages.map((p) => <li key={p.slug}><Link href={`/${p.slug}/`}>{p.name}</Link></li>)}</ul>
-        </div>
+        <h2>Our medical coding services</h2>
+        <p className="lead">From a single audit to ongoing coding, for provider groups, risk adjustment programs, billing companies and in-house teams.</p>
+        <Services />
       </section>
 
       <section className="band">
@@ -116,6 +125,14 @@ export default function Home() {
         </div>
         <ContactForm />
       </section>
-    </RequestProvider>
+
+      <section className="band join">
+        <div>
+          <h2>Join us</h2>
+          <p>Are you a medical coder or auditor? Work with us remotely from anywhere in India.</p>
+        </div>
+        <Link className="btn" href="/careers/">See careers</Link>
+      </section>
+    </>
   );
 }

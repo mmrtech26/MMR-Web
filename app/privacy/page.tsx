@@ -10,9 +10,9 @@ export default function Privacy() {
       <h2>About this policy</h2>
       <p>This policy explains what MMR Coding Services (&quot;we&quot;, &quot;us&quot;) does with information you give us through this website or by email.</p>
       <h2>What we collect</h2>
-      <p>When you contact us, we receive the details you provide: your name, email address, organization, chart volume, the services you are interested in and your message.</p>
+      <p>When you contact us, we receive the details you provide: your name, email address, organization, chart volume, the services you are interested in and your message. If you apply for a job, we also receive your CV and the details in your email.</p>
       <h2>How we use it</h2>
-      <p>We use these details to answer you, discuss possible services and follow up on your request. We do not sell personal information.</p>
+      <p>We use these details to answer you, discuss possible services and follow up on your request. We use job applications only to consider you for work with us. We do not sell personal information.</p>
       <h2>Patient information</h2>
       <p>Please do not send patient information through this website or by email. Medical records are handled only under a signed agreement with the client, only for the work agreed, and are kept no longer than that agreement or the law requires.</p>
       <h2>Sharing</h2>
@@ -22,7 +22,7 @@ export default function Privacy() {
       <h2>Cookies</h2>
       <p>This website does not set cookies or use analytics. If that changes, we will update this policy.</p>
       <h2>How long we keep it</h2>
-      <p>We keep inquiries for as long as we need them to respond and follow up, unless the law or an agreement requires longer.</p>
+      <p>We keep inquiries and job applications for as long as we need them to respond and follow up, unless the law or an agreement requires longer.</p>
       <h2>Your choices</h2>
       <p>You can ask to see, correct or delete the personal information you have given us.</p>
       <h2>Changes</h2>

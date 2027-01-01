@@ -1,15 +1,20 @@
 'use client';
-import { useState, type FormEvent } from 'react';
-import { EMAIL } from '@/lib/site';
-import { useRequest } from './Request';
+import { useEffect, useState, type FormEvent } from 'react';
+import { EMAIL, mainService, serviceGroups, serviceNames } from '@/lib/site';
 
 const KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
-const starts = ['Book a call', 'Get a proposal', 'Try a pilot batch', 'Add ongoing capacity', 'Careers'];
+const starts = ['Book a call', 'Get a proposal', 'Try a pilot batch', 'Add ongoing capacity'];
 const volumes = ['Not sure yet', 'Under 500', '500 to 2,000', '2,000 to 10,000', 'Over 10,000'];
 
 export default function ContactForm() {
-  const { services, toggle, setServices } = useRequest();
+  const [service, setService] = useState('');
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
+
+  // Service pages link here with ?service=
+  useEffect(() => {
+    const wanted = new URLSearchParams(location.search).get('service');
+    if (wanted && serviceNames.includes(wanted)) setService(wanted);
+  }, []);
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -20,14 +25,13 @@ export default function ContactForm() {
       data.set('access_key', KEY);
       data.set('subject', `Website inquiry: ${data.get('start')}`);
       data.set('from_name', 'MMR Coding Services website');
-      data.set('services', services.join(', ') || 'None selected');
       const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         body: data,
       });
       const reply = await res.json();
       if (!reply.success) throw new Error(reply.message);
-      setServices([]);
+      setService('');
       setState('sent');
     } catch (err) {
       console.error('Contact form:', err);
@@ -52,10 +56,13 @@ export default function ContactForm() {
         </div>
       </fieldset>
       <div className="full">
-        <b className="label">Services</b>
-        {services.length ? (
-          <div className="chips">{services.map((s) => <button key={s} type="button" aria-label={`Remove ${s}`} onClick={() => toggle(s)}>{s}<span aria-hidden="true">×</span></button>)}</div>
-        ) : <p>None selected. You can <a href="#services">tick services</a> or just describe what you need.</p>}
+        <label htmlFor="service">Service</label>
+        <select id="service" name="service" required value={service} onChange={(e) => setService(e.target.value)}>
+          <option value="" disabled>Choose a service</option>
+          <option>{mainService.name}</option>
+          {serviceGroups.map((g) => <optgroup key={g.title} label={g.title}>{g.items.map((s) => <option key={s.name}>{s.name}</option>)}</optgroup>)}
+          <optgroup label="Other"><option>More than one service</option><option>Not sure yet</option></optgroup>
+        </select>
       </div>
       <div><label htmlFor="name">Full name</label><input id="name" name="name" autoComplete="name" required /></div>
       <div><label htmlFor="email">Work email</label><input id="email" name="email" type="email" autoComplete="email" required /></div>

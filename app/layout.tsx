@@ -30,6 +30,7 @@ export default function Layout({ children }: { children: ReactNode }) {
               <li><Link href="/hcc-v28-codes/">V28 HCC code lookup</Link></li>
               <li><Link href="/what-is-hcc-coding/">What is HCC coding?</Link></li>
               <li><Link href="/#about">About</Link></li>
+              <li><Link href="/careers/">Careers</Link></li>
               <li><Link href="/#contact">Contact</Link></li>
             </ul>
             <div><a href={`mailto:${EMAIL}`}>{EMAIL}</a><p>Working remotely across India</p></div>

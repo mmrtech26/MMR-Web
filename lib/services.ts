@@ -1,4 +1,4 @@
-// One page per main search topic. `service` must match a name in serviceGroups (lib/site.ts).
+// One page per main search topic. `service` must match a name in serviceNames (lib/site.ts).
 export type ServicePage = {
   slug: string; name: string; service: string; title: string; description: string; h1: string; intro: string;
   sections: { h: string; p?: string[]; list?: [string, string][] }[];

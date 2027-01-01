@@ -1,42 +1,61 @@
 export const EMAIL = 'mmrcodingservices@gmail.com';
 export const SITE_URL = 'https://mmrcodingservices.in';
 
-export const serviceGroups = [
+// `page` links a service to its own page in lib/services.ts
+export type Service = { name: string; text: string; includes: string; page?: string };
+
+export const mainService = {
+  name: 'HCC coding',
+  text: 'Our main specialty. We review each chart for Hierarchical Condition Categories and code the chronic and serious conditions the documentation supports, so the risk score reflects how sick the patient really is.',
+  includes: [
+    'Review of past charts and upcoming visits',
+    'CMS-HCC V28 category for every code',
+    'Where each condition appears in the record',
+    'Unsupported codes to remove, and questions for providers',
+  ],
+  page: 'hcc-coding-services',
+};
+
+export const serviceGroups: { title: string; text: string; items: Service[] }[] = [
   {
     title: 'Coding',
+    text: 'Turning the provider’s notes into complete, accurate codes.',
     items: [
-      ['HCC coding', 'Our main specialty: conditions coded from what the chart supports'],
-      ['Risk adjustment coding', 'Chronic conditions captured from the medical record'],
-      ['ICD-10-CM coding', 'Diagnosis codes that follow the current guidelines'],
-      ['CPT and HCPCS coding', 'Procedure and service codes'],
-      ['General medical coding', 'Extra capacity for your in-house team'],
+      { name: 'Risk adjustment coding', text: 'We capture the conditions that affect a patient’s risk score in Medicare Advantage and ACO programs, and check that chronic conditions are documented again each year.', includes: 'yearly recapture lists, date of service and provider for each diagnosis, codes to delete', page: 'risk-adjustment-coding-services' },
+      { name: 'ICD-10-CM coding', text: 'Diagnosis coding at the highest level of detail the note supports, following the official guidelines and each October update.', includes: 'code selection, sequencing, side, stage and severity', page: 'icd-10-cpt-coding-services' },
+      { name: 'CPT and HCPCS coding', text: 'Codes for visits, procedures, drugs and supplies, checked against the diagnosis codes so the claim is consistent.', includes: 'office visit levels, procedures, modifiers, drugs and supplies', page: 'icd-10-cpt-coding-services' },
+      { name: 'General medical coding', text: 'Extra coders when your in-house team has a backlog, an open position or more charts than usual. We follow your coding policies.', includes: 'backlog clearing, overflow work, cover for staff leave', page: 'medical-coding-outsourcing-india' },
     ],
   },
   {
     title: 'Review and audit',
+    text: 'Finding problems in the chart or the coding before a payer does.',
     items: [
-      ['Medical record review', 'Is each coded condition supported in the chart?'],
-      ['Coding audit', 'A second look at charts already coded'],
-      ['Documentation gap analysis', 'Missing or unclear detail that blocks a code'],
-      ['Quality checking', 'A review of coded work before it goes out'],
+      { name: 'Medical record review', text: 'A visit-by-visit read of the chart to confirm that each condition is clearly documented and was addressed by the provider.', includes: 'signature and date checks, support for each diagnosis, missing records', page: 'medical-chart-review-services' },
+      { name: 'Coding audit', text: 'We recode a sample of charts without seeing the original codes, then compare the two and explain every difference.', includes: 'missed and unsupported codes, results by coder or provider, training advice', page: 'medical-coding-audit-services' },
+      { name: 'Documentation gap analysis', text: 'We find conditions that can’t be coded fully because a detail is missing, such as the stage of kidney disease or the type of heart failure.', includes: 'gap list by provider, neutral questions to send, common patterns', page: 'medical-chart-review-services' },
+      { name: 'Quality checking', text: 'A second review of finished coding before it goes to billing or a health plan, whether we coded it or your team did.', includes: 'accuracy check, consistency between coders, corrections with reasons' },
     ],
   },
   {
-    title: 'Revenue cycle and team',
+    title: 'Revenue cycle and team support',
+    text: 'Helping the people before and after the coding step.',
     items: [
-      ['Denial management support', 'Coding-related denials, and how to avoid repeats'],
-      ['Revenue cycle support', 'Coding that fits your wider billing workflow'],
-      ['Provider documentation support', 'Plain feedback that helps providers document fully'],
-      ['Training and hiring support', 'Help building HCC and risk adjustment teams'],
+      { name: 'Denial management support', text: 'We review claims that were denied because of coding, find the cause and show how to stop it happening again.', includes: 'denial reason review, corrected codes for your team to resubmit, repeat-issue report', page: 'icd-10-cpt-coding-services' },
+      { name: 'Revenue cycle support', text: 'Coding that fits between your providers and your billing team, with turnaround matched to your claim schedule.', includes: 'code review before billing, queries on unclear charts, regular status updates' },
+      { name: 'Provider documentation support', text: 'Short, practical feedback that helps providers write notes that fully support the care they gave.', includes: 'examples from their own charts, tips by condition, follow-up review' },
+      { name: 'Training and hiring support', text: 'For teams building their own HCC and risk adjustment skills, or looking for coders who already have them.', includes: 'HCC basics, V28 rules, practice cases, skill checks for candidates' },
     ],
   },
-] as const;
+];
+
+export const serviceNames = [mainService.name, ...serviceGroups.flatMap((g) => g.items.map((s) => s.name))];
 
 export const clients = [
-  { name: 'Provider groups and clinics', need: 'Practices that need accurate diagnosis coding and useful feedback on their notes.', services: ['HCC coding', 'ICD-10-CM coding', 'Provider documentation support'] },
-  { name: 'Risk adjustment programs', need: 'Teams responsible for capturing and recapturing chronic conditions each year.', services: ['Risk adjustment coding', 'Medical record review', 'Documentation gap analysis'] },
-  { name: 'Billing and RCM companies', need: 'Companies that need coding and quality checks behind their own service.', services: ['General medical coding', 'Quality checking', 'Denial management support'] },
-  { name: 'In-house coding teams', need: 'Departments with a backlog, an audit coming up or new coders to train.', services: ['General medical coding', 'Coding audit', 'Training and hiring support'] },
+  { name: 'Provider groups and clinics', need: 'Practices that need accurate diagnosis coding and useful feedback on their notes.', services: 'HCC coding, ICD-10-CM coding and provider documentation support', page: 'hcc-coding-services' },
+  { name: 'Risk adjustment programs', need: 'Teams responsible for capturing and recapturing chronic conditions each year.', services: 'Risk adjustment coding, medical record review and documentation gap analysis', page: 'risk-adjustment-coding-services' },
+  { name: 'Billing and RCM companies', need: 'Companies that need coding and quality checks behind their own service.', services: 'Medical coding, quality checking and denial management support', page: 'icd-10-cpt-coding-services' },
+  { name: 'In-house coding teams', need: 'Departments with a backlog, an audit coming up or new coders to train.', services: 'Extra coding capacity, coding audits and training support', page: 'medical-coding-audit-services' },
 ];
 
 // HCC numbers checked against the CMS 2026 Final ICD-10-CM Mappings (CMS-HCC V28).
